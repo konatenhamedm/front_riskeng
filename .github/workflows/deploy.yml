@@ -1,0 +1,80 @@
+name: Deploy Frontend
+
+# Déploiement continu : tout push sur la branche "production" construit le front
+# et le publie sur le VPS (https://home.riskeng.site).
+#
+# Secrets GitHub requis (Settings > Secrets and variables > Actions) :
+#   APP_HOST  APP_USER  APP_PASS        accès SSH au VPS
+# Variables optionnelles (onglet "Variables") :
+#   VITE_API_URL   URL de l'API (défaut : https://back.riskeng.site/api/v1)
+#   FRONT_DIR      dossier du front sur le VPS (défaut : /var/www/home.riskeng.site/web)
+
+on:
+  push:
+    branches: [ production ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      SSHPASS: ${{ secrets.APP_PASS }}
+      FRONT_DIR: ${{ vars.FRONT_DIR || '/var/www/home.riskeng.site/web' }}
+      SSH_OPTS: -o StrictHostKeyChecking=no -o ConnectTimeout=60 -o ConnectionAttempts=5 -o ServerAliveInterval=15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies, test and Build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://back.riskeng.site/api/v1' }}
+        run: |
+          npm ci
+          npm test
+          npx vite build
+          npx tsc -b
+
+      - name: Install SSHPASS
+        run: sudo apt update && sudo apt install sshpass -y
+
+      - name: Deploy to VPS
+        run: |
+          SUCCESS=0
+          for i in {1..3}; do
+            echo "Tentative de déploiement $i/3..."
+            if sshpass -e ssh $SSH_OPTS ${{ secrets.APP_USER }}@${{ secrets.APP_HOST }} "mkdir -p $FRONT_DIR" && \
+               sshpass -e scp $SSH_OPTS -r dist/. ${{ secrets.APP_USER }}@${{ secrets.APP_HOST }}:$FRONT_DIR/ && \
+               (sshpass -e scp $SSH_OPTS dist/.htaccess ${{ secrets.APP_USER }}@${{ secrets.APP_HOST }}:$FRONT_DIR/.htaccess || true); then
+              SUCCESS=1
+              echo "Déploiement réussi avec succès !"
+              break
+            else
+              echo "Tentative SSH $i échouée, nouvelle tentative dans 10s..."
+              sleep 10
+            fi
+          done
+          if [ $SUCCESS -ne 1 ]; then
+            echo "ERREUR : Échec du déploiement SSH après 3 tentatives !"
+            exit 1
+          fi
+
+      - name: Health check
+        run: |
+          for i in {1..6}; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://home.riskeng.site/ || true)
+            echo "HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "❌ Le front ne répond pas"; exit 1
