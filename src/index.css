@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ───────── Design tokens (clair / sombre) ───────── */
-/* ───────── Charte RISE’ING « Horizon » : bleu horizon #0b5f83, accent orange aube #f28c28, nuit #0b3a53, neutres froids ───────── */
+/* ───────── Charte RISKENG « Horizon » : bleu horizon #0b5f83, accent orange aube #f28c28, nuit #0b3a53, neutres froids ───────── */
 :root {
   --app: #f3f5f7;
   --surface: #ffffff;

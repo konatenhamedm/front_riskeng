@@ -1,4 +1,4 @@
-# RISE'ING — Front web (React 19 · Vite · TanStack Router/Query · Tailwind 4)
+# RISKENG — Front web (React 19 · Vite · TanStack Router/Query · Tailwind 4)
 
 ```bash
 npm install

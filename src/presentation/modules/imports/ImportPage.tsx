@@ -51,7 +51,7 @@ export function ImportPage() {
     <div className="space-y-4">
       <PageHeader icon={<FileSpreadsheet className="size-5" />} title="Import du classeur" subtitle="Aperçu avant import : les erreurs sont localisées par feuille, ligne et champ. Une relance ne crée jamais de doublon." />
       <Card>
-        <CardHeader title="1. Choisir le fichier" subtitle="Classeur Excel .xlsx conforme au modèle RISE’ING (téléchargeable ci-dessous). Les lignes vierges préallouées restent des emplacements vides." />
+        <CardHeader title="1. Choisir le fichier" subtitle="Classeur Excel .xlsx conforme au modèle RISKENG (téléchargeable ci-dessous). Les lignes vierges préallouées restent des emplacements vides." />
         <div className="flex flex-wrap items-end gap-3 p-5">
           <div className="w-full max-w-md"><Select label="Type d’import" value={kind} onChange={e => { setKind(e.target.value as keyof typeof KINDS); setJob(null) }}>{Object.entries(KINDS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></div>
           <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) preview.mutate(f); e.target.value = '' }} />

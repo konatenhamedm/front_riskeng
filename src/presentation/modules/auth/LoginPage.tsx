@@ -29,12 +29,12 @@ export function LoginPage() {
 
   return (
     <AuthLayout title="Bon retour" subtitle="Connectez-vous avec votre identifiant personnel pour accéder à vos missions.">
-      <form onSubmit={submit} className="space-y-5">
-        <Input label="Adresse e-mail" type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@riseing.com" />
+      <form onSubmit={submit} className="space-y-4">
+        <Input label="Adresse e-mail" type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@riskeng.site" />
         <Input label="Mot de passe" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
         {needOtp && <Input label="Code de vérification" inputMode="numeric" autoComplete="one-time-code" autoFocus required maxLength={6} value={otp} onChange={e => setOtp(e.target.value)} placeholder="123456" hint="Code à 6 chiffres de votre application d’authentification." />}
         {error && <div role="alert" className="rounded-xl border border-bad/25 bg-bad-soft px-4 py-3 text-sm text-bad">{error}</div>}
-        <div className="-mt-2 text-right"><Link to="/forgot-password" className="text-sm font-medium text-brand hover:underline">Mot de passe oublié ?</Link></div>
+        <div className="-mt-1 text-right"><Link to="/forgot-password" className="text-sm font-medium text-brand hover:underline">Mot de passe oublié ?</Link></div>
         <Button type="submit" size="lg" loading={loading} className="w-full">Se connecter</Button>
       </form>
       {import.meta.env.DEV && <p className="mt-6 rounded-xl bg-surface-2 p-3 text-center text-xs text-muted">Mode développement : compte démo pré-rempli (<code>seed_demo</code>).</p>}

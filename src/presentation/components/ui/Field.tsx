@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from 'lucide-react'
-import { Children, isValidElement, useId, useState, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { Children, Fragment, isValidElement, useId, useState, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 import { CustomSelect } from '@/components/ui/CustomSelect'
 import { cn } from '@/lib/utils'
 
@@ -47,10 +47,14 @@ type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, 'onChange'> & {
   onChange?: (e: any) => void
 }
 
+/** Aplatit les fragments : `<>{options}</>` doit fournir ses <option> comme s'ils étaient directs (sinon la liste s'affiche vide). */
+const flattenChildren = (children: ReactNode): ReactNode[] =>
+  Children.toArray(children).flatMap(c => (isValidElement(c) && c.type === Fragment ? flattenChildren((c.props as { children?: ReactNode }).children) : [c]))
+
 /** Même API qu'un <select> natif (enfants <option>) mais rendu par le CustomSelect du front-web. */
 export function Select({ label, error, hint, wrapperClassName, children, value, onChange, disabled, id }: SelectProps) {
   const uid = useId()
-  const options = Children.toArray(children)
+  const options = flattenChildren(children)
     .filter((c): c is ReactElement<{ value?: string | number; children?: ReactNode }> => isValidElement(c) && c.type === 'option')
     .map(c => ({ value: String(c.props.value ?? Children.toArray(c.props.children).join('')), label: Children.toArray(c.props.children).join('') }))
   const current = options.find(o => o.value === String(value ?? '')) ?? null

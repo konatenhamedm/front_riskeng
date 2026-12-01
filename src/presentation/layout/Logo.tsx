@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-/** Marque RISE’ING : bouclier (protection) + soleil levant (« rise »), sur tuile nuit #0B3A53. */
+/** Marque RISKENG : bouclier (protection) + soleil levant (« rise »), sur tuile nuit #0B3A53. */
 const RAYS = [
   'M22.55 29.48L18.14 27.13L16.73 29.78L21.14 32.13Z',
   'M27.36 25.57L24.79 21.28L22.22 22.83L24.79 27.12Z',
@@ -28,7 +28,7 @@ export function Logo({ compact, light }: { compact?: boolean; light?: boolean })
       <LogoMark />
       {!compact && (
         <span className={cn('text-lg font-semibold tracking-tight', light ? 'text-white' : 'text-fg')}>
-          RISE<span className={light ? 'text-[#f28c28]' : 'text-brand'}>’ING</span>
+          RISKENG
         </span>
       )}
     </div>

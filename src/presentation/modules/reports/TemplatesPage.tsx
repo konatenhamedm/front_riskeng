@@ -23,7 +23,7 @@ function TemplateModal({ tpl, onClose }: { tpl: ReportTemplate | null; onClose: 
   const toast = useToast()
   const qc = useQueryClient()
   const fileRef = useRef<HTMLInputElement>(null)
-  const [f, setF] = useState({ kind: tpl?.kind ?? 'SITE', name: tpl?.name ?? '', cover_title: tpl?.cover_title ?? '', footer_text: tpl?.footer_text ?? 'RISE’ING Consulting — {reference} — {site} — édition {version} — Page {page}/{pages}',
+  const [f, setF] = useState({ kind: tpl?.kind ?? 'SITE', name: tpl?.name ?? '', cover_title: tpl?.cover_title ?? '', footer_text: tpl?.footer_text ?? 'RISKENG Consulting — {reference} — {site} — édition {version} — Page {page}/{pages}',
     sections: tpl?.sections ?? SECTIONS.map(s => s[0]), is_active: tpl?.is_active ?? true, is_default: tpl?.is_default ?? false })
   const m = useMutation({
     mutationFn: () => tpl ? api.patch<ReportTemplate>(`/reporting/templates/${tpl.id}/`, f) : api.post<ReportTemplate>('/reporting/templates/', f),
@@ -46,7 +46,7 @@ function TemplateModal({ tpl, onClose }: { tpl: ReportTemplate | null; onClose: 
         <div className="flex flex-wrap gap-6"><Toggle checked={f.is_default} onChange={v => setF({ ...f, is_default: v })} label="Modèle par défaut" /><Toggle checked={f.is_active} onChange={v => setF({ ...f, is_active: v })} label="Actif" /></div>
         {tpl && (
           <div className="space-y-2 rounded-xl border border-line p-3.5"><div className="text-[13px] font-semibold">Modèle Word du cabinet</div>
-            <p className="text-xs text-muted">{tpl.has_base_docx ? 'Un modèle Word est en place : ses styles, en-têtes et pieds de page sont conservés dans le Word généré (le PDF suit la charte RISE’ING standard).' : 'Aucun modèle Word : la charte RISE’ING standard est utilisée.'}</p>
+            <p className="text-xs text-muted">{tpl.has_base_docx ? 'Un modèle Word est en place : ses styles, en-têtes et pieds de page sont conservés dans le Word généré (le PDF suit la charte RISKENG standard).' : 'Aucun modèle Word : la charte RISKENG standard est utilisée.'}</p>
             <input ref={fileRef} type="file" accept=".docx,.dotx" className="hidden" onChange={e => { const file = e.target.files?.[0]; if (file) base.mutate(file); e.target.value = '' }} />
             <div className="flex gap-2"><Button size="sm" variant="secondary" icon={<Upload className="size-4" />} loading={base.isPending} onClick={() => fileRef.current?.click()}>{tpl.has_base_docx ? 'Remplacer' : 'Téléverser un .docx'}</Button>{tpl.has_base_docx && <Button size="sm" variant="ghost" onClick={() => base.mutate(null)}>Retirer</Button>}</div></div>)}
       </div>
@@ -70,7 +70,7 @@ function StampModal({ onClose }: { onClose: () => void }) {
       <div className="space-y-4">
         <Select label="Type" value={f.kind} onChange={e => setF({ ...f, kind: e.target.value })}><option value="FIRM">Cachet du cabinet</option><option value="PERSONAL">Cachet nominatif</option></Select>
         {f.kind === 'PERSONAL' && <Select label="Titulaire" value={f.user} onChange={e => setF({ ...f, user: e.target.value })}><option value="">— Choisir —</option>{users.data?.filter(u => u.can_sign_technical_opinion).map(u => <option key={u.id} value={u.id}>{u.full_name}</option>)}</Select>}
-        <Input label="Légende" value={f.label} onChange={e => setF({ ...f, label: e.target.value })} placeholder="Cachet RISE’ING Consulting" />
+        <Input label="Légende" value={f.label} onChange={e => setF({ ...f, label: e.target.value })} placeholder="Cachet RISKENG Consulting" />
         <div><label className="mb-1.5 block text-[13px] font-medium" htmlFor="stamp-file">Image (PNG ou JPEG)</label><input id="stamp-file" type="file" accept="image/png,image/jpeg" onChange={e => setFile(e.target.files?.[0] ?? null)} className="text-sm" /></div>
       </div>
     </Modal>

@@ -26,7 +26,7 @@ export function AcceptInvitePage({ token }: { token: string }) {
   }
 
   return (
-    <AuthLayout title="Créer mon compte" subtitle="Vous avez été invité(e) à rejoindre RISE’ING. Renseignez vos informations.">
+    <AuthLayout title="Créer mon compte" subtitle="Vous avez été invité(e) à rejoindre RISKENG. Renseignez vos informations.">
       <form onSubmit={submit} className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <Input label="Prénom" required value={f.first_name} onChange={set('first_name')} />

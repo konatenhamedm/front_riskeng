@@ -1,4 +1,4 @@
-/* Service worker RISE'ING — coque applicative hors connexion.
+/* Service worker RISKENG — coque applicative hors connexion.
    Règle absolue : l'API (/api/) n'est JAMAIS mise en cache (données privées) ; la reprise de saisie est gérée par la file d'envoi de l'app. */
 const BUILD = '__BUILD__'                 // remplacé au build : un nouveau build = un nouveau service worker
 const VERSION = 'rg-v2'

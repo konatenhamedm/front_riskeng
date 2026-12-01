@@ -11,8 +11,8 @@ const FEATURES = [
 
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="grid min-h-screen bg-app lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-sidebar p-12 text-white lg:flex lg:flex-col lg:justify-between">
+    <div className="grid min-h-dvh bg-app lg:grid-cols-[1.05fr_1fr] lg:max-h-dvh lg:overflow-y-auto">
+      <aside className="relative hidden overflow-hidden bg-sidebar p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '44px 44px' }} />
         <div className="relative"><Logo light /></div>
@@ -23,7 +23,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           <p className="mt-4 text-base leading-relaxed text-sidebar-fg">
             Préparez, visitez, validez et publiez vos rapports depuis un navigateur.
           </p>
-          <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-10 [@media(max-height:760px)]:hidden divide-y divide-white/10 border-y border-white/10">
             {FEATURES.map(f => (
               <li key={f.title} className="flex items-start gap-4 py-4">
                 <f.icon className="mt-0.5 size-5 shrink-0 text-teal-accent" strokeWidth={1.8} />
@@ -39,15 +39,15 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           <ShieldCheck className="size-4" /> Accès individuel · permissions contrôlées côté serveur · journal d’audit
         </div>
       </aside>
-      <main className="flex items-center justify-center px-5 py-10 sm:px-6">
+      <main className="flex items-center justify-center px-5 py-4 sm:px-6">
         <div className="w-full max-w-[440px] animate-rise">
-          <div className="mb-8 flex flex-col items-center gap-3">
-            <LogoMark className="size-20 drop-shadow-sm sm:size-24" />
-            <span className="text-2xl font-semibold tracking-tight text-fg">RISE<span className="text-brand">’ING</span></span>
+          <div className="mb-4 flex flex-col items-center gap-2 [@media(max-height:640px)]:hidden">
+            <LogoMark className="size-14 drop-shadow-sm sm:size-16" />
+            <span className="text-xl font-semibold tracking-tight text-fg">RISKENG</span>
           </div>
-          <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <div className="rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6">
             <h1 className="text-2xl font-semibold tracking-tight text-fg">{title}</h1>
-            <p className="mb-7 mt-1.5 text-sm leading-relaxed text-muted">{subtitle}</p>
+            <p className="mb-5 mt-1 text-sm leading-relaxed text-muted">{subtitle}</p>
             {children}
           </div>
         </div>

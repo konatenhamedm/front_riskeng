@@ -42,7 +42,7 @@ export function PwaPrompts() {
         <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm shadow-lg">
           <Download className="size-5 shrink-0 text-brand" />
           <span className="text-fg">
-            {evt ? 'Installez RISE’ING sur cet appareil pour y accéder comme une application.' : 'Pour installer : touchez Partager puis « Sur l’écran d’accueil ».'}
+            {evt ? 'Installez RISKENG sur cet appareil pour y accéder comme une application.' : 'Pour installer : touchez Partager puis « Sur l’écran d’accueil ».'}
           </span>
           {evt && <button onClick={async () => { await evt.prompt(); await evt.userChoice; setEvt(null) }} className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-brand-fg hover:bg-brand-hover">Installer</button>}
           <button onClick={dismiss} aria-label="Fermer" className="rounded-md p-1 text-muted hover:bg-surface-2"><X className="size-4" /></button>

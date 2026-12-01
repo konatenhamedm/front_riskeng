@@ -21,7 +21,7 @@ export function PortalPage({ token }: { token: string }) {
   return (
     <div className="grid min-h-dvh place-items-center bg-app p-4">
       <div className="w-full max-w-md space-y-5">
-        <div className="flex flex-col items-center gap-2"><LogoMark className="size-14" /><span className="text-lg font-semibold">RISE<span className="text-brand">’ING</span> · Espace destinataire</span></div>
+        <div className="flex flex-col items-center gap-2"><LogoMark className="size-14" /><span className="text-lg font-semibold">RISKENG · Espace destinataire</span></div>
         <div className="rounded-2xl border border-line bg-surface p-6 shadow-card">
           {!info ? (
             <form className="space-y-4" onSubmit={e => { e.preventDefault(); setError(''); open.mutate() }}>

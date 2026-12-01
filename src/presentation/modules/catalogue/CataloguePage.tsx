@@ -116,7 +116,7 @@ export function CataloguePage() {
         actions={<div className="flex flex-wrap gap-2">
           <Button variant="secondary" icon={<Download className="size-4" />} onClick={() => api.download('/imports/template/', { kind: 'ALL' }, 'RISEING_Modele_Classeur.xlsx').catch(e => toast.error(e))}>Modèle de classeur</Button>
           {isAdmin && <>
-          <Button variant="secondary" icon={<Copy className="size-4" />} onClick={() => setDupName(version ? `${version.name} — nouvelle version` : 'Catalogue RISE’ING')}>Nouveau brouillon</Button>
+          <Button variant="secondary" icon={<Copy className="size-4" />} onClick={() => setDupName(version ? `${version.name} — nouvelle version` : 'Catalogue RISKENG')}>Nouveau brouillon</Button>
           {version?.status === 'DRAFT' && <Button icon={<Send className="size-4" />} loading={life.isPending} onClick={() => life.mutate('publish')}>Publier</Button>}
           {version?.status === 'PUBLISHED' && <Button variant="secondary" loading={life.isPending} onClick={() => life.mutate('archive')}>Archiver</Button>}
           </>}

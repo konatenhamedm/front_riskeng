@@ -43,8 +43,8 @@ function Sidebar({ onNavigate, collapsed = false }: { onNavigate?: () => void; c
       </nav>
       {!collapsed && (
         <div className="m-3 rounded-xl border border-white/10 bg-white/5 p-3.5">
-          <div className="truncate text-xs font-bold text-white">RISE’ING Consulting</div>
-          <div className="mt-1 text-[11px] text-sidebar-fg/70">Ingénierie des risques</div>
+          <div className="truncate text-xs font-bold text-white">RISKENG</div>
+          <div className="mt-1 text-[11px] text-sidebar-fg/70">Système Informatisé de Gestion des Risques</div>
         </div>
       )}
     </div>
