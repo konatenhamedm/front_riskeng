@@ -40,12 +40,12 @@ export const NAV: NavGroup[] = [
   {
     title: 'Ressources humaines',
     items: [
-      { label: 'Tableau de bord RH', to: '/rh', icon: Building2, roles: ['HR'] },
+      { label: 'Tableau de bord RH', to: '/rh', icon: Building2, roles: HR },
       { label: 'Employés', to: '/rh/employes', icon: Contact, roles: HR },
       { label: 'Importer des employés', to: '/rh/import', icon: Upload, roles: HR },
-      { label: 'Établissements', to: '/rh/etablissements', icon: MapPinned, roles: ['HR'] },
-      { label: 'Rapports publiés', to: '/rh/rapports', icon: FileText, roles: ['HR'] },
-      { label: 'Plan d’actions', to: '/rh/actions', icon: ListTodo, roles: ['HR'] },
+      { label: 'Sites de l’entreprise', to: '/rh/etablissements', icon: MapPinned, roles: HR },
+      { label: 'Rapports publiés', to: '/rh/rapports', icon: FileText, roles: HR },
+      { label: 'Plan d’actions', to: '/rh/actions', icon: ListTodo, roles: HR },
       { label: 'Accès RH', to: '/rh/acces', icon: KeyRound, roles: ['ADMIN'] },
     ],
   },

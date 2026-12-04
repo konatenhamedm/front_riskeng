@@ -11,7 +11,7 @@ const ROUTE_LABELS: Record<string, RouteMeta> = {
   '/annuaire/sites': { section: 'Annuaire', title: 'Établissements' },
   '/annuaire/organisations': { section: 'Annuaire', title: 'Organisations' },
   '/rh': { section: 'Ressources humaines', title: 'Tableau de bord RH' },
-  '/rh/etablissements': { section: 'Ressources humaines', title: 'Établissements' },
+  '/rh/etablissements': { section: 'Ressources humaines', title: 'Sites de l’entreprise' },
   '/rh/rapports': { section: 'Ressources humaines', title: 'Rapports publiés' },
   '/rh/actions': { section: 'Ressources humaines', title: 'Plan d’actions' },
   '/rh/employes': { section: 'Ressources humaines', title: 'Employés' },
