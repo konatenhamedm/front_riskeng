@@ -288,3 +288,15 @@ export interface EmployeeImportPreview {
 }
 export interface InviteResult { invited: number; skipped: { matricule: string; name: string; reason: string }[] }
 export interface EmployeeImportResult { created: number; updated: number; unchanged: number; skipped_errors: number; accounts: InviteResult | null }
+
+// Vues RH en lecture seule (périmètre de l'entreprise)
+export interface HrDashboard {
+  employees: { active: number; left: number; hired_last_12_months: number; with_account: number; without_account: number; without_email: number }
+  by_site: { label: string; count: number }[]
+  by_department: { label: string; count: number }[]
+  sites: number; reports_published: number
+  actions: { open: number; overdue: number; p1_open: number; closed: number }
+}
+export interface HrSite { id: string; permanent_code: string; name: string; address: string; city: string; activity: string; organization_name: string; employee_count: number }
+export interface HrReport { id: string; title: string; site_name: string; site_code: string; mission_reference: string; version_no: number; cutoff_date: string; published_at: string; formats: ('PDF' | 'DOCX')[] }
+export interface HrAction { id: string; code: string; site_name: string; priority: string; expected_result: string; responsible: string; status: string; status_label: string; issued_on: string; due: string; is_overdue: boolean; closed_on: string | null }

@@ -33,9 +33,13 @@ import { Route as AppMissionsIndexRouteImport } from './routes/_app/missions/ind
 import { Route as AppMissionsIdRouteImport } from './routes/_app/missions/$id'
 import { Route as AppRapportsIndexRouteImport } from './routes/_app/rapports/index'
 import { Route as AppRapportsIdRouteImport } from './routes/_app/rapports/$id'
+import { Route as AppRhIndexRouteImport } from './routes/_app/rh/index'
 import { Route as AppRhAccesRouteImport } from './routes/_app/rh/acces'
+import { Route as AppRhActionsRouteImport } from './routes/_app/rh/actions'
 import { Route as AppRhEmployesRouteImport } from './routes/_app/rh/employes'
+import { Route as AppRhEtablissementsRouteImport } from './routes/_app/rh/etablissements'
 import { Route as AppRhImportRouteImport } from './routes/_app/rh/import'
+import { Route as AppRhRapportsRouteImport } from './routes/_app/rh/rapports'
 import { Route as AppDossiersIdIndexRouteImport } from './routes/_app/dossiers/$id/index'
 import { Route as AppDossiersIdCalculsRouteImport } from './routes/_app/dossiers/$id/calculs'
 import { Route as AppDossiersIdSaisieRouteImport } from './routes/_app/dossiers/$id/saisie'
@@ -160,9 +164,19 @@ const AppRapportsIdRoute = AppRapportsIdRouteImport.update({
   path: '/rapports/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRhIndexRoute = AppRhIndexRouteImport.update({
+  id: '/rh/',
+  path: '/rh/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRhAccesRoute = AppRhAccesRouteImport.update({
   id: '/rh/acces',
   path: '/rh/acces',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRhActionsRoute = AppRhActionsRouteImport.update({
+  id: '/rh/actions',
+  path: '/rh/actions',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRhEmployesRoute = AppRhEmployesRouteImport.update({
@@ -170,9 +184,19 @@ const AppRhEmployesRoute = AppRhEmployesRouteImport.update({
   path: '/rh/employes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRhEtablissementsRoute = AppRhEtablissementsRouteImport.update({
+  id: '/rh/etablissements',
+  path: '/rh/etablissements',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRhImportRoute = AppRhImportRouteImport.update({
   id: '/rh/import',
   path: '/rh/import',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRhRapportsRoute = AppRhRapportsRouteImport.update({
+  id: '/rh/rapports',
+  path: '/rh/rapports',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDossiersIdIndexRoute = AppDossiersIdIndexRouteImport.update({
@@ -211,13 +235,17 @@ export interface FileRoutesByFullPath {
   '/missions/$id': typeof AppMissionsIdRoute
   '/rapports/$id': typeof AppRapportsIdRoute
   '/rh/acces': typeof AppRhAccesRoute
+  '/rh/actions': typeof AppRhActionsRoute
   '/rh/employes': typeof AppRhEmployesRoute
+  '/rh/etablissements': typeof AppRhEtablissementsRoute
   '/rh/import': typeof AppRhImportRoute
+  '/rh/rapports': typeof AppRhRapportsRoute
   '/actions/': typeof AppActionsIndexRoute
   '/catalogue/': typeof AppCatalogueIndexRoute
   '/dossiers/': typeof AppDossiersIndexRoute
   '/missions/': typeof AppMissionsIndexRoute
   '/rapports/': typeof AppRapportsIndexRoute
+  '/rh/': typeof AppRhIndexRoute
   '/dossiers/$id/calculs': typeof AppDossiersIdCalculsRoute
   '/dossiers/$id/saisie': typeof AppDossiersIdSaisieRoute
   '/dossiers/$id/': typeof AppDossiersIdIndexRoute
@@ -242,13 +270,17 @@ export interface FileRoutesByTo {
   '/missions/$id': typeof AppMissionsIdRoute
   '/rapports/$id': typeof AppRapportsIdRoute
   '/rh/acces': typeof AppRhAccesRoute
+  '/rh/actions': typeof AppRhActionsRoute
   '/rh/employes': typeof AppRhEmployesRoute
+  '/rh/etablissements': typeof AppRhEtablissementsRoute
   '/rh/import': typeof AppRhImportRoute
+  '/rh/rapports': typeof AppRhRapportsRoute
   '/actions': typeof AppActionsIndexRoute
   '/catalogue': typeof AppCatalogueIndexRoute
   '/dossiers': typeof AppDossiersIndexRoute
   '/missions': typeof AppMissionsIndexRoute
   '/rapports': typeof AppRapportsIndexRoute
+  '/rh': typeof AppRhIndexRoute
   '/dossiers/$id/calculs': typeof AppDossiersIdCalculsRoute
   '/dossiers/$id/saisie': typeof AppDossiersIdSaisieRoute
   '/dossiers/$id': typeof AppDossiersIdIndexRoute
@@ -275,13 +307,17 @@ export interface FileRoutesById {
   '/_app/missions/$id': typeof AppMissionsIdRoute
   '/_app/rapports/$id': typeof AppRapportsIdRoute
   '/_app/rh/acces': typeof AppRhAccesRoute
+  '/_app/rh/actions': typeof AppRhActionsRoute
   '/_app/rh/employes': typeof AppRhEmployesRoute
+  '/_app/rh/etablissements': typeof AppRhEtablissementsRoute
   '/_app/rh/import': typeof AppRhImportRoute
+  '/_app/rh/rapports': typeof AppRhRapportsRoute
   '/_app/actions/': typeof AppActionsIndexRoute
   '/_app/catalogue/': typeof AppCatalogueIndexRoute
   '/_app/dossiers/': typeof AppDossiersIndexRoute
   '/_app/missions/': typeof AppMissionsIndexRoute
   '/_app/rapports/': typeof AppRapportsIndexRoute
+  '/_app/rh/': typeof AppRhIndexRoute
   '/_app/dossiers/$id/calculs': typeof AppDossiersIdCalculsRoute
   '/_app/dossiers/$id/saisie': typeof AppDossiersIdSaisieRoute
   '/_app/dossiers/$id/': typeof AppDossiersIdIndexRoute
@@ -308,13 +344,17 @@ export interface FileRouteTypes {
     | '/missions/$id'
     | '/rapports/$id'
     | '/rh/acces'
+    | '/rh/actions'
     | '/rh/employes'
+    | '/rh/etablissements'
     | '/rh/import'
+    | '/rh/rapports'
     | '/actions/'
     | '/catalogue/'
     | '/dossiers/'
     | '/missions/'
     | '/rapports/'
+    | '/rh/'
     | '/dossiers/$id/calculs'
     | '/dossiers/$id/saisie'
     | '/dossiers/$id/'
@@ -339,13 +379,17 @@ export interface FileRouteTypes {
     | '/missions/$id'
     | '/rapports/$id'
     | '/rh/acces'
+    | '/rh/actions'
     | '/rh/employes'
+    | '/rh/etablissements'
     | '/rh/import'
+    | '/rh/rapports'
     | '/actions'
     | '/catalogue'
     | '/dossiers'
     | '/missions'
     | '/rapports'
+    | '/rh'
     | '/dossiers/$id/calculs'
     | '/dossiers/$id/saisie'
     | '/dossiers/$id'
@@ -371,13 +415,17 @@ export interface FileRouteTypes {
     | '/_app/missions/$id'
     | '/_app/rapports/$id'
     | '/_app/rh/acces'
+    | '/_app/rh/actions'
     | '/_app/rh/employes'
+    | '/_app/rh/etablissements'
     | '/_app/rh/import'
+    | '/_app/rh/rapports'
     | '/_app/actions/'
     | '/_app/catalogue/'
     | '/_app/dossiers/'
     | '/_app/missions/'
     | '/_app/rapports/'
+    | '/_app/rh/'
     | '/_app/dossiers/$id/calculs'
     | '/_app/dossiers/$id/saisie'
     | '/_app/dossiers/$id/'
@@ -562,11 +610,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRapportsIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/rh/': {
+      id: '/_app/rh/'
+      path: '/rh'
+      fullPath: '/rh/'
+      preLoaderRoute: typeof AppRhIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/rh/acces': {
       id: '/_app/rh/acces'
       path: '/rh/acces'
       fullPath: '/rh/acces'
       preLoaderRoute: typeof AppRhAccesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rh/actions': {
+      id: '/_app/rh/actions'
+      path: '/rh/actions'
+      fullPath: '/rh/actions'
+      preLoaderRoute: typeof AppRhActionsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/rh/employes': {
@@ -576,11 +638,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRhEmployesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/rh/etablissements': {
+      id: '/_app/rh/etablissements'
+      path: '/rh/etablissements'
+      fullPath: '/rh/etablissements'
+      preLoaderRoute: typeof AppRhEtablissementsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/rh/import': {
       id: '/_app/rh/import'
       path: '/rh/import'
       fullPath: '/rh/import'
       preLoaderRoute: typeof AppRhImportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rh/rapports': {
+      id: '/_app/rh/rapports'
+      path: '/rh/rapports'
+      fullPath: '/rh/rapports'
+      preLoaderRoute: typeof AppRhRapportsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/dossiers/$id/': {
@@ -622,13 +698,17 @@ interface AppRouteChildren {
   AppMissionsIdRoute: typeof AppMissionsIdRoute
   AppRapportsIdRoute: typeof AppRapportsIdRoute
   AppRhAccesRoute: typeof AppRhAccesRoute
+  AppRhActionsRoute: typeof AppRhActionsRoute
   AppRhEmployesRoute: typeof AppRhEmployesRoute
+  AppRhEtablissementsRoute: typeof AppRhEtablissementsRoute
   AppRhImportRoute: typeof AppRhImportRoute
+  AppRhRapportsRoute: typeof AppRhRapportsRoute
   AppActionsIndexRoute: typeof AppActionsIndexRoute
   AppCatalogueIndexRoute: typeof AppCatalogueIndexRoute
   AppDossiersIndexRoute: typeof AppDossiersIndexRoute
   AppMissionsIndexRoute: typeof AppMissionsIndexRoute
   AppRapportsIndexRoute: typeof AppRapportsIndexRoute
+  AppRhIndexRoute: typeof AppRhIndexRoute
   AppDossiersIdCalculsRoute: typeof AppDossiersIdCalculsRoute
   AppDossiersIdSaisieRoute: typeof AppDossiersIdSaisieRoute
   AppDossiersIdIndexRoute: typeof AppDossiersIdIndexRoute
@@ -649,13 +729,17 @@ const AppRouteChildren: AppRouteChildren = {
   AppMissionsIdRoute: AppMissionsIdRoute,
   AppRapportsIdRoute: AppRapportsIdRoute,
   AppRhAccesRoute: AppRhAccesRoute,
+  AppRhActionsRoute: AppRhActionsRoute,
   AppRhEmployesRoute: AppRhEmployesRoute,
+  AppRhEtablissementsRoute: AppRhEtablissementsRoute,
   AppRhImportRoute: AppRhImportRoute,
+  AppRhRapportsRoute: AppRhRapportsRoute,
   AppActionsIndexRoute: AppActionsIndexRoute,
   AppCatalogueIndexRoute: AppCatalogueIndexRoute,
   AppDossiersIndexRoute: AppDossiersIndexRoute,
   AppMissionsIndexRoute: AppMissionsIndexRoute,
   AppRapportsIndexRoute: AppRapportsIndexRoute,
+  AppRhIndexRoute: AppRhIndexRoute,
   AppDossiersIdCalculsRoute: AppDossiersIdCalculsRoute,
   AppDossiersIdSaisieRoute: AppDossiersIdSaisieRoute,
   AppDossiersIdIndexRoute: AppDossiersIdIndexRoute,

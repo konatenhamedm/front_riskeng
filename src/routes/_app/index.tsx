@@ -6,7 +6,7 @@ import { DashboardPage } from '@/presentation/modules/dashboard/DashboardPage'
 export const Route = createFileRoute('/_app/')({
   beforeLoad: async () => {
     const u = await requireAuth()
-    if (u.role === 'HR') throw redirect({ to: '/rh/employes' })
+    if (u.role === 'HR') throw redirect({ to: '/rh' })
     if (u.role === 'EMPLOYEE') throw redirect({ to: '/mon-espace' })
   },
   component: DashboardPage,
