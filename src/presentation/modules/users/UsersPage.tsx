@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { api, type Page } from '@/lib/api'
 import { hasRole, useUser } from '@/lib/auth'
 import { fmtDate, fmtDateTime, ROLE_LABEL } from '@/lib/format'
-import { type Invitation, type Role, type User } from '@/lib/types'
+import { type CabinetRole, type Invitation, type Role, type User } from '@/lib/types'
 import { ActionButtons } from '@/components/ui/page-components'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
@@ -15,18 +15,18 @@ import { ConfirmDialog, Modal } from '../../components/ui/Modal'
 import { Avatar, ErrorState, FilterBar, PageHeader } from '../../components/ui/misc'
 import { useToast } from '../../components/ui/Toast'
 
-const ROLE_HINT: Record<Role, string> = {
+const ROLE_HINT: Record<CabinetRole, string> = {
   ADMIN: 'Crée les comptes, administre rôles, modèles, barèmes et paramètres. Ne signe pas d’avis sans habilitation.',
   REVIEWER: 'Ouvre les missions, affecte les dossiers, valide, publie et consolide.',
   ENGINEER: 'Saisit les visites, charge les pièces, propose des actions et soumet à relecture.',
 }
-const ROLES = Object.keys(ROLE_HINT) as Role[]
+const ROLES = Object.keys(ROLE_HINT) as CabinetRole[]
 
 function InviteModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const toast = useToast()
   const qc = useQueryClient()
   const [email, setEmail] = useState('')
-  const [role, setRole] = useState<Role>('ENGINEER')
+  const [role, setRole] = useState<CabinetRole>('ENGINEER')
   const [sign, setSign] = useState(false)
   const [devLink, setDevLink] = useState('')
   const m = useMutation({
@@ -48,7 +48,7 @@ function InviteModal({ open, onClose }: { open: boolean; onClose: () => void }) 
       ) : (
         <div className="space-y-4">
           <Input label="Adresse e-mail" type="email" required value={email} onChange={e => setEmail(e.target.value)} />
-          <Select label="Profil" value={role} onChange={e => setRole(e.target.value as Role)} hint={ROLE_HINT[role]}>
+          <Select label="Profil" value={role} onChange={e => setRole(e.target.value as CabinetRole)} hint={ROLE_HINT[role]}>
             {ROLES.map(r => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
           </Select>
           <Toggle checked={sign} onChange={setSign} label="Habilité à signer un avis technique" hint="Le rôle administratif seul ne donne pas ce droit." />

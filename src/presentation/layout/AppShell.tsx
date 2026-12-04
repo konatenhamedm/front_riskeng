@@ -54,7 +54,7 @@ function Sidebar({ onNavigate, collapsed = false }: { onNavigate?: () => void; c
 export function AppShell() {
   const user = useUser()
   const [dark, toggleTheme] = useTheme()
-  const alerts = useQuery({ queryKey: ['action-alerts'], queryFn: () => api.get<Action[]>('/actions/alerts/'), refetchInterval: 60_000, enabled: !!user })
+  const alerts = useQuery({ queryKey: ['action-alerts'], queryFn: () => api.get<Action[]>('/actions/alerts/'), refetchInterval: 60_000, enabled: !!user && hasRole(user, 'ADMIN', 'REVIEWER', 'ENGINEER') })
   const p1 = alerts.data ?? []
   const [drawer, setDrawer] = useState(false)
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('rg_sidebar') === '1' } catch { return false } })

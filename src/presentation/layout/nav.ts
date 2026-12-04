@@ -1,10 +1,11 @@
-import { BookOpenCheck, Briefcase, Calculator, ShieldCheck, FileCog, FileText, ListTodo, Building2, FileSpreadsheet, FolderOpen, LayoutDashboard, MapPinned, ScrollText, UserCog, type LucideIcon } from 'lucide-react'
+import { BookOpenCheck, Contact, KeyRound, Upload, UserRound, Briefcase, Calculator, ShieldCheck, FileCog, FileText, ListTodo, Building2, FileSpreadsheet, FolderOpen, LayoutDashboard, MapPinned, ScrollText, UserCog, type LucideIcon } from 'lucide-react'
 import type { Role } from '@/lib/types'
 
 export interface NavItem { label: string; to: string; icon: LucideIcon; roles: Role[] }
 export interface NavGroup { title: string; items: NavItem[] }
 
 const ALL: Role[] = ['ADMIN', 'REVIEWER', 'ENGINEER']
+const HR: Role[] = ['ADMIN', 'HR']
 const REVIEW: Role[] = ['ADMIN', 'REVIEWER']
 
 /** Les entrées s'ajoutent au fil des étapes (docs/03-PLAN-ETAPES.md) : Missions, Sites, Actions, Rapports… */
@@ -36,6 +37,15 @@ export const NAV: NavGroup[] = [
       { label: 'Modèles de rapport', to: '/modeles', icon: FileCog, roles: REVIEW },
     ],
   },
+  {
+    title: 'Ressources humaines',
+    items: [
+      { label: 'Employés', to: '/rh/employes', icon: Contact, roles: HR },
+      { label: 'Importer des employés', to: '/rh/import', icon: Upload, roles: HR },
+      { label: 'Accès RH', to: '/rh/acces', icon: KeyRound, roles: ['ADMIN'] },
+    ],
+  },
+  { title: '', items: [{ label: 'Mon espace', to: '/mon-espace', icon: UserRound, roles: ['EMPLOYEE'] }] },
   { title: 'Administration', items: [
     { label: 'Utilisateurs', to: '/users', icon: UserCog, roles: REVIEW },
     { label: 'Journal d’audit', to: '/audit', icon: ScrollText, roles: ['ADMIN'] },

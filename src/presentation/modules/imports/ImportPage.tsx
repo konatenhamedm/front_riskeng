@@ -55,7 +55,7 @@ export function ImportPage() {
         <div className="flex flex-wrap items-end gap-3 p-5">
           <div className="w-full max-w-md"><Select label="Type d’import" value={kind} onChange={e => { setKind(e.target.value as keyof typeof KINDS); setJob(null) }}>{Object.entries(KINDS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</Select></div>
           <input ref={fileRef} type="file" accept=".xlsx" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) preview.mutate(f); e.target.value = '' }} />
-          <Button variant="secondary" icon={<Download className="size-4" />} onClick={() => api.download('/imports/template/', { kind: kind === 'SITES' ? 'SITES' : 'CATALOGUE' }, 'RISEING_Modele_Classeur.xlsx').catch(e => toast.error(e))}>Télécharger le modèle</Button>
+          <Button variant="secondary" icon={<Download className="size-4" />} onClick={() => api.download('/imports/template/', { kind: kind === 'SITES' ? 'SITES' : 'CATALOGUE' }, 'RISKENG_Modele_Classeur.xlsx').catch(e => toast.error(e))}>Télécharger le modèle</Button>
           <Button icon={<Upload className="size-4" />} loading={preview.isPending} onClick={() => fileRef.current?.click()}>Choisir un classeur…</Button>
         </div>
       </Card>

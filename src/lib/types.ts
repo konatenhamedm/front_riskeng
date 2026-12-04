@@ -1,9 +1,13 @@
-export type Role = 'ADMIN' | 'REVIEWER' | 'ENGINEER'
+export type Role = 'ADMIN' | 'REVIEWER' | 'ENGINEER' | 'HR' | 'EMPLOYEE'
+/** Profils du cabinet (les profils RH et Employé relèvent des entreprises assurées). */
+export type CabinetRole = 'ADMIN' | 'REVIEWER' | 'ENGINEER'
 
 export const ROLE_LABEL: Record<Role, string> = {
   ADMIN: 'Administrateur du cabinet',
   REVIEWER: 'Responsable de mission / relecteur',
   ENGINEER: 'Ingénieur terrain',
+  HR: 'Responsable RH',
+  EMPLOYEE: 'Employé',
 }
 
 export interface User {
@@ -20,6 +24,7 @@ export interface User {
   mfa_setup_required: boolean
   is_active: boolean
   last_login: string | null
+  organizations: { id: string; name: string }[]
 }
 
 export interface Invitation {
@@ -53,6 +58,8 @@ export const AUDIT_LABEL: Record<string, string> = {
   USER_DEACTIVATE: 'Désactivation', PASSWORD_CHANGE: 'Changement de mot de passe', PASSWORD_RESET: 'Réinitialisation de mot de passe',
   MFA_ENABLE: '2FA activée', MFA_DISABLE: '2FA désactivée', VALIDATE: 'Validation', VALUE_EDIT: 'Édition de valeur',
   PUBLISH: 'Publication', DOWNLOAD_SENSITIVE: 'Téléchargement sensible',
+  EMPLOYEE_CREATE: 'Employé créé', EMPLOYEE_UPDATE: 'Employé modifié', EMPLOYEE_DEACTIVATE: 'Employé : départ / retour', EMPLOYEE_IMPORT: 'Import d’employés',
+  HR_ACCESS_GRANT: 'Accès RH accordé', HR_ACCESS_REVOKE: 'Accès RH terminé',
 }
 
 // ───────── Annuaire ─────────
@@ -262,3 +269,22 @@ export interface DrillResult { kind: 'controls' | 'actions' | 'capitals' | 'scen
 export interface AnomalyRow { site_id: string; site: string; mission: string; ref: string; message: string; link: { type: 'control' | 'action' | 'calcs' | 'dossier'; id: string; site_id: string } }
 export interface AnomalyType { code: string; label: string; severity: 'high' | 'medium' | 'low'; count: number; rows: AnomalyRow[] }
 export interface Anomalies { scope: { sites: number; as_of: string }; total: number; by_severity: Record<'high' | 'medium' | 'low', number>; types: AnomalyType[] }
+
+// ───────── Ressources humaines (employés des entreprises assurées) ─────────
+export type EmployeeAccount = 'none' | 'invited' | 'active' | 'disabled'
+export interface Employee {
+  id: string; organization: string; organization_name: string; matricule: string; last_name: string; first_name: string; full_name: string
+  email: string; phone: string; job_title: string; department: string; site: string | null; site_name: string | null
+  hire_date: string | null; is_active: boolean; account: EmployeeAccount
+}
+export interface HrOrganization { id: string; name: string; employee_count: number }
+export interface HrAccess { id: string; user: number; user_name: string; user_email: string; organization: string; organization_name: string; starts_on: string; ends_on: string | null; is_current: boolean }
+export interface HrInvitation { id: number; email: string; organization: string; organization_name: string; expires_at: string }
+export interface EmployeeImportPreview {
+  stats: { rows_read: number; to_create: number; to_update: number; unchanged: number; errors: number; accounts_eligible: number; without_email: number }
+  rows: { row: number; action: 'create' | 'update' | 'unchanged' | 'error'; matricule: string; name: string; email: string; warning: string | null }[]
+  errors: { row: number; field: string; message: string }[]
+  error_total: number
+}
+export interface InviteResult { invited: number; skipped: { matricule: string; name: string; reason: string }[] }
+export interface EmployeeImportResult { created: number; updated: number; unchanged: number; skipped_errors: number; accounts: InviteResult | null }

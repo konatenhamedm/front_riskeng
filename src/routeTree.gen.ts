@@ -18,6 +18,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAuditRouteImport } from './routes/_app/audit'
 import { Route as AppFormulesRouteImport } from './routes/_app/formules'
 import { Route as AppModelesRouteImport } from './routes/_app/modeles'
+import { Route as AppMonEspaceRouteImport } from './routes/_app/mon-espace'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppQualiteRouteImport } from './routes/_app/qualite'
 import { Route as AppUsersRouteImport } from './routes/_app/users'
@@ -32,6 +33,9 @@ import { Route as AppMissionsIndexRouteImport } from './routes/_app/missions/ind
 import { Route as AppMissionsIdRouteImport } from './routes/_app/missions/$id'
 import { Route as AppRapportsIndexRouteImport } from './routes/_app/rapports/index'
 import { Route as AppRapportsIdRouteImport } from './routes/_app/rapports/$id'
+import { Route as AppRhAccesRouteImport } from './routes/_app/rh/acces'
+import { Route as AppRhEmployesRouteImport } from './routes/_app/rh/employes'
+import { Route as AppRhImportRouteImport } from './routes/_app/rh/import'
 import { Route as AppDossiersIdIndexRouteImport } from './routes/_app/dossiers/$id/index'
 import { Route as AppDossiersIdCalculsRouteImport } from './routes/_app/dossiers/$id/calculs'
 import { Route as AppDossiersIdSaisieRouteImport } from './routes/_app/dossiers/$id/saisie'
@@ -78,6 +82,11 @@ const AppFormulesRoute = AppFormulesRouteImport.update({
 const AppModelesRoute = AppModelesRouteImport.update({
   id: '/modeles',
   path: '/modeles',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMonEspaceRoute = AppMonEspaceRouteImport.update({
+  id: '/mon-espace',
+  path: '/mon-espace',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProfileRoute = AppProfileRouteImport.update({
@@ -151,6 +160,21 @@ const AppRapportsIdRoute = AppRapportsIdRouteImport.update({
   path: '/rapports/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRhAccesRoute = AppRhAccesRouteImport.update({
+  id: '/rh/acces',
+  path: '/rh/acces',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRhEmployesRoute = AppRhEmployesRouteImport.update({
+  id: '/rh/employes',
+  path: '/rh/employes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRhImportRoute = AppRhImportRouteImport.update({
+  id: '/rh/import',
+  path: '/rh/import',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDossiersIdIndexRoute = AppDossiersIdIndexRouteImport.update({
   id: '/dossiers/$id/',
   path: '/dossiers/$id/',
@@ -176,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/audit': typeof AppAuditRoute
   '/formules': typeof AppFormulesRoute
   '/modeles': typeof AppModelesRoute
+  '/mon-espace': typeof AppMonEspaceRoute
   '/profile': typeof AppProfileRoute
   '/qualite': typeof AppQualiteRoute
   '/users': typeof AppUsersRoute
@@ -185,6 +210,9 @@ export interface FileRoutesByFullPath {
   '/catalogue/import': typeof AppCatalogueImportRoute
   '/missions/$id': typeof AppMissionsIdRoute
   '/rapports/$id': typeof AppRapportsIdRoute
+  '/rh/acces': typeof AppRhAccesRoute
+  '/rh/employes': typeof AppRhEmployesRoute
+  '/rh/import': typeof AppRhImportRoute
   '/actions/': typeof AppActionsIndexRoute
   '/catalogue/': typeof AppCatalogueIndexRoute
   '/dossiers/': typeof AppDossiersIndexRoute
@@ -202,6 +230,7 @@ export interface FileRoutesByTo {
   '/audit': typeof AppAuditRoute
   '/formules': typeof AppFormulesRoute
   '/modeles': typeof AppModelesRoute
+  '/mon-espace': typeof AppMonEspaceRoute
   '/profile': typeof AppProfileRoute
   '/qualite': typeof AppQualiteRoute
   '/users': typeof AppUsersRoute
@@ -212,6 +241,9 @@ export interface FileRoutesByTo {
   '/catalogue/import': typeof AppCatalogueImportRoute
   '/missions/$id': typeof AppMissionsIdRoute
   '/rapports/$id': typeof AppRapportsIdRoute
+  '/rh/acces': typeof AppRhAccesRoute
+  '/rh/employes': typeof AppRhEmployesRoute
+  '/rh/import': typeof AppRhImportRoute
   '/actions': typeof AppActionsIndexRoute
   '/catalogue': typeof AppCatalogueIndexRoute
   '/dossiers': typeof AppDossiersIndexRoute
@@ -231,6 +263,7 @@ export interface FileRoutesById {
   '/_app/audit': typeof AppAuditRoute
   '/_app/formules': typeof AppFormulesRoute
   '/_app/modeles': typeof AppModelesRoute
+  '/_app/mon-espace': typeof AppMonEspaceRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/qualite': typeof AppQualiteRoute
   '/_app/users': typeof AppUsersRoute
@@ -241,6 +274,9 @@ export interface FileRoutesById {
   '/_app/catalogue/import': typeof AppCatalogueImportRoute
   '/_app/missions/$id': typeof AppMissionsIdRoute
   '/_app/rapports/$id': typeof AppRapportsIdRoute
+  '/_app/rh/acces': typeof AppRhAccesRoute
+  '/_app/rh/employes': typeof AppRhEmployesRoute
+  '/_app/rh/import': typeof AppRhImportRoute
   '/_app/actions/': typeof AppActionsIndexRoute
   '/_app/catalogue/': typeof AppCatalogueIndexRoute
   '/_app/dossiers/': typeof AppDossiersIndexRoute
@@ -261,6 +297,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/formules'
     | '/modeles'
+    | '/mon-espace'
     | '/profile'
     | '/qualite'
     | '/users'
@@ -270,6 +307,9 @@ export interface FileRouteTypes {
     | '/catalogue/import'
     | '/missions/$id'
     | '/rapports/$id'
+    | '/rh/acces'
+    | '/rh/employes'
+    | '/rh/import'
     | '/actions/'
     | '/catalogue/'
     | '/dossiers/'
@@ -287,6 +327,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/formules'
     | '/modeles'
+    | '/mon-espace'
     | '/profile'
     | '/qualite'
     | '/users'
@@ -297,6 +338,9 @@ export interface FileRouteTypes {
     | '/catalogue/import'
     | '/missions/$id'
     | '/rapports/$id'
+    | '/rh/acces'
+    | '/rh/employes'
+    | '/rh/import'
     | '/actions'
     | '/catalogue'
     | '/dossiers'
@@ -315,6 +359,7 @@ export interface FileRouteTypes {
     | '/_app/audit'
     | '/_app/formules'
     | '/_app/modeles'
+    | '/_app/mon-espace'
     | '/_app/profile'
     | '/_app/qualite'
     | '/_app/users'
@@ -325,6 +370,9 @@ export interface FileRouteTypes {
     | '/_app/catalogue/import'
     | '/_app/missions/$id'
     | '/_app/rapports/$id'
+    | '/_app/rh/acces'
+    | '/_app/rh/employes'
+    | '/_app/rh/import'
     | '/_app/actions/'
     | '/_app/catalogue/'
     | '/_app/dossiers/'
@@ -407,6 +455,13 @@ declare module '@tanstack/react-router' {
       path: '/modeles'
       fullPath: '/modeles'
       preLoaderRoute: typeof AppModelesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/mon-espace': {
+      id: '/_app/mon-espace'
+      path: '/mon-espace'
+      fullPath: '/mon-espace'
+      preLoaderRoute: typeof AppMonEspaceRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/profile': {
@@ -507,6 +562,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRapportsIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/rh/acces': {
+      id: '/_app/rh/acces'
+      path: '/rh/acces'
+      fullPath: '/rh/acces'
+      preLoaderRoute: typeof AppRhAccesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rh/employes': {
+      id: '/_app/rh/employes'
+      path: '/rh/employes'
+      fullPath: '/rh/employes'
+      preLoaderRoute: typeof AppRhEmployesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rh/import': {
+      id: '/_app/rh/import'
+      path: '/rh/import'
+      fullPath: '/rh/import'
+      preLoaderRoute: typeof AppRhImportRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/dossiers/$id/': {
       id: '/_app/dossiers/$id/'
       path: '/dossiers/$id'
@@ -535,6 +611,7 @@ interface AppRouteChildren {
   AppAuditRoute: typeof AppAuditRoute
   AppFormulesRoute: typeof AppFormulesRoute
   AppModelesRoute: typeof AppModelesRoute
+  AppMonEspaceRoute: typeof AppMonEspaceRoute
   AppProfileRoute: typeof AppProfileRoute
   AppQualiteRoute: typeof AppQualiteRoute
   AppUsersRoute: typeof AppUsersRoute
@@ -544,6 +621,9 @@ interface AppRouteChildren {
   AppCatalogueImportRoute: typeof AppCatalogueImportRoute
   AppMissionsIdRoute: typeof AppMissionsIdRoute
   AppRapportsIdRoute: typeof AppRapportsIdRoute
+  AppRhAccesRoute: typeof AppRhAccesRoute
+  AppRhEmployesRoute: typeof AppRhEmployesRoute
+  AppRhImportRoute: typeof AppRhImportRoute
   AppActionsIndexRoute: typeof AppActionsIndexRoute
   AppCatalogueIndexRoute: typeof AppCatalogueIndexRoute
   AppDossiersIndexRoute: typeof AppDossiersIndexRoute
@@ -558,6 +638,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAuditRoute: AppAuditRoute,
   AppFormulesRoute: AppFormulesRoute,
   AppModelesRoute: AppModelesRoute,
+  AppMonEspaceRoute: AppMonEspaceRoute,
   AppProfileRoute: AppProfileRoute,
   AppQualiteRoute: AppQualiteRoute,
   AppUsersRoute: AppUsersRoute,
@@ -567,6 +648,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppCatalogueImportRoute: AppCatalogueImportRoute,
   AppMissionsIdRoute: AppMissionsIdRoute,
   AppRapportsIdRoute: AppRapportsIdRoute,
+  AppRhAccesRoute: AppRhAccesRoute,
+  AppRhEmployesRoute: AppRhEmployesRoute,
+  AppRhImportRoute: AppRhImportRoute,
   AppActionsIndexRoute: AppActionsIndexRoute,
   AppCatalogueIndexRoute: AppCatalogueIndexRoute,
   AppDossiersIndexRoute: AppDossiersIndexRoute,
